@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Skyline Jumper</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="appShell">
+    <!-- Panel trái: thông tin game, ngôn ngữ, cài đặt -->
+    <aside id="leftPanel">
+      <h2 data-i18n="panel.left.title">Game Info</h2>
+
+      <section class="panelSection">
+        <h3 data-i18n="panel.howTo.title">How to Play</h3>
+        <p data-i18n="panel.howTo.text">
+          Move with A/D or ←/→, jump with W/↑/Space (double jump).
+          Avoid enemies and do not fall off the screen.
+          Pick up tokens for effects.
+        </p>
+      </section>
+
+      <section class="panelSection">
+        <h3 data-i18n="panel.language.title">Language</h3>
+        <div id="languageButtons">
+          <button class="langButton" data-lang="en">EN</button>
+          <button class="langButton" data-lang="vi">VI</button>
+          <button class="langButton" data-lang="ko">KO</button>
+        </div>
+      </section>
+
+      <section class="panelSection">
+        <h3 data-i18n="panel.settings.title">Settings</h3>
+
+        <div class="settingRow">
+          <button id="pauseButton"
+                  class="panelButton"
+                  data-i18n="panel.settings.pause">
+            Pause
+          </button>
+        </div>
+
+        <div class="settingRow">
+          <label for="musicVolume"
+                 data-i18n="panel.settings.musicVolume">
+            Music volume
+          </label>
+          <input type="range"
+                 id="musicVolume"
+                 min="0" max="100" step="5" />
+        </div>
+
+        <div class="settingRow">
+          <label for="sfxVolume"
+                 data-i18n="panel.settings.sfxVolume">
+            SFX volume
+          </label>
+          <input type="range"
+                 id="sfxVolume"
+                 min="0" max="100" step="5" />
+        </div>
+      </section>
+    </aside>
+
+    <!-- Khu vực game ở giữa -->
+    <main id="centerPanel">
+      <div id="gameWrapper">
+        <canvas id="gameCanvas" width="960" height="700"></canvas>
+      </div>
+    </main>
+
+    <!-- Panel phải: giải thích token, thử thách nhỏ -->
+    <aside id="rightPanel">
+      <h2 data-i18n="panel.right.title">Controls & Tokens</h2>
+
+      <section class="panelSection">
+        <h3 data-i18n="panel.tokens.title">Token Effects</h3>
+        <p data-i18n="panel.tokens.text">
+          Tokens give temporary buffs: 👻 Ghost makes you invincible,
+          ❤️ Heal restores a life, ⚡ Boost increases your run speed.
+        </p>
+      </section>
+
+      <section class="panelSection">
+        <h3>Mini Challenges</h3>
+        <p>
+          <span data-i18n="challenge.survive30">Survive &gt; 30s</span><br />
+          <span data-i18n="challenge.tokens10">Pick up 10 tokens</span><br />
+          <span data-i18n="challenge.jumps20">Jump 20 times</span>
+        </p>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Script thứ tự: i18n -> game -> panel -->
+  <script src="js/i18n.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/panel.js"></script>
+</body>
+</html>

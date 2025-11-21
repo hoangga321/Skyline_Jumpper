@@ -1,0 +1,149 @@
+/* ========== GLOBAL ========== */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #020617; /* near black */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e5e7eb;
+}
+
+/* Layout 3 cột: left - center(game) - right */
+#appShell {
+  max-width: 1280px;
+  margin: 12px auto;
+  padding: 0 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;      /* panel bám theo đỉnh canvas */
+}
+
+/* Panel chung */
+#leftPanel,
+#rightPanel {
+  flex: 0 1 220px;             /* cố định tương đối, nhưng co lại được */
+  background-color: #020617;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  padding: 10px 12px 14px 12px;
+  box-sizing: border-box;
+}
+
+#leftPanel h2,
+#rightPanel h2 {
+  font-size: 18px;
+  margin: 4px 0 8px 0;
+}
+
+.panelSection {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(148,163,184,0.3);
+}
+
+.panelSection h3 {
+  font-size: 14px;
+  margin: 0 0 4px 0;
+  color: #e5e7eb;
+}
+
+.panelSection p {
+  margin: 0;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.settingRow {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* Cột giữa */
+#centerPanel {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ========== LANGUAGE BUTTONS ========== */
+#languageButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.langButton {
+  border: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  background: #111827;
+  color: #e5e7eb;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+}
+
+.langButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.6);
+  background: #1f2937;
+}
+
+.langButton.active {
+  background: #2563eb;
+  color: #e0f2fe;
+}
+
+/* ========== GAME WRAPPER + CANVAS ========== */
+#gameWrapper {
+  max-width: 960px;
+  margin: 0 auto 24px auto;
+}
+
+/* Canvas: 960x600, co giãn theo chiều ngang */
+canvas#gameCanvas {
+  display: block;
+  margin: 0 auto;
+  border: 2px solid #e5e7eb;
+  background-color: #0f172a;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+
+  width: 100%;      /* co giãn theo chiều ngang container */
+  height: auto;     /* giữ tỉ lệ 960x600 */
+  max-height: 90vh;
+}
+
+/* ========== BUTTONS ========== */
+.panelButton {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  background: #1f2937;
+  color: #e5e7eb;
+  margin-top: 4px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+}
+
+.panelButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  background: #334155;
+}
+
+/* ========== VOLUME SLIDERS ========== */
+.settingRow input[type="range"] {
+  width: 100%;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 980px) {
+  #appShell {
+    flex-direction: column;
+  }
+
+  #leftPanel,
+  #rightPanel {
+    flex: 0 0 auto;
+  }
+}
